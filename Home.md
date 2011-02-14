@@ -2,8 +2,8 @@ This is the official homepage for packetquery, a simple tool to make SQL-queries
 
 # Basics
 ```
-# psql -s "select count(*) as no_dns from dns" packets.pcap 
-[[ "count(1)" ],
+# psql -s "select count(*) as count_dns from dns" packets.pcap 
+[[ "count_dns" ],
 [122537]]
 # 
 ```
