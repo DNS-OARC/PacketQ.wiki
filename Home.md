@@ -8,8 +8,8 @@ Look how easy it's to count DNS-packets in a PCAP-file.
 [122537]] 
 ```
 
-See more examples in our [[Examples]](example-page)!
+See more [[Examples]].
 
 # Resources
-* [[Installation]](installation) instructions
-* [[Examples]](examples) how to user packetquery
+* [[Installation]] instructions
+* [[Examples]] how to user packetquery
