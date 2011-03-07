@@ -12,4 +12,5 @@ See more [[Examples]].
 
 # Resources
 * [[Installation]] instructions
-* [[Examples]] how to user packetquery
+* [[Examples]] how to use packetquery
+* [[Configfile]] syntax
