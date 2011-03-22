@@ -24,7 +24,7 @@ Read more in our [[FAQ and Examples]] section below.
 
 # FAQ and Examples
 
-## [How do I return full packetdata for the first 3 packets?]
+## How do I return full packetdata for the first 3 packets?
 Use this SQL-statement.
 ```
 # psql -s "select count(*) as count_dns from dns" packets.pcap 
