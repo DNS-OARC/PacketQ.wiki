@@ -11,7 +11,7 @@ Look how easy it's to count DNS-packets in a PCAP-file.
 Read more in our [[FAQ and Examples]] section below.
 
 # Features
-* Super-fast native decoding of PCAP-files (even gzipped) and dirt-quite in-memory sorting algorithms. 
+* Super-fast native decoding of PCAP-files (even gzipped) and dirt-quick in-memory sorting algorithms. 
 * A extensible protocol decoding design with build in support for ICMP and DNS from start.
 * Support for grouping, sorting, counting and most other important SQL-functions.
 * Only dependent on zlib, no other hard-to-find libs needed. Compiles on everything.
