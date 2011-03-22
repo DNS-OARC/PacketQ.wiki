@@ -8,9 +8,21 @@ Look how easy it's to count DNS-packets in a PCAP-file.
 [122537]] 
 ```
 
-See more [[Examples]].
+Read more in our [[FAQ and Examples]] section.
+
+# Features
+* Super-fast native decoding of PCAP-files (even gzipped) and dirt-quite in-memory sorting algorithms. 
+* A extensible protocol decoding design with build in support for ICMP and DNS from start.
+* Support for grouping, sorting, counting and most other important SQL-functions.
+* Only dependent on zlib, no other hard-to-find libs needed. Compiles on everything.
+* Build-in web-server, JSON API and a simple JQuery-based GUI concept application with graphs.
+* Can be designed to cache queries by pre-processing PCAPs into static JSON-files that can be used to make queries again.
+* Built in DNS-resolver function (used by GUI).
+* Support for sampling. Helps when making queries to large, uniform PCAP-files.
+* Can convert flags in packet-headers to text on the fly.
+* Can make multiple queries towards the same data in memory.
 
 # Resources
 * [[Installation]] instructions
-* [[Examples]] how to use packetquery
-* [[Configfile]] syntax
+* [[FAQ and Examples]] how to use packetquery
+
