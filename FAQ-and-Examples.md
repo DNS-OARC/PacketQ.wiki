@@ -1,5 +1,4 @@
 
-
 Or to return the full packetdata for the first 3 packets.
 ```
 # psql -s "select count(*) as count_dns from dns" packets.pcap 
