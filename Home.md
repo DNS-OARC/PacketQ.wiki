@@ -9,6 +9,7 @@ Look how easy it's to count DNS-packets in a PCAP-file.
     "data": [ 
 [94761] 
 ]}]
+```
 
 Read more in our [[FAQ and Examples]] section below.
 
