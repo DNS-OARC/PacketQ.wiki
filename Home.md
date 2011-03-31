@@ -31,25 +31,46 @@ Read more in our [[FAQ and Examples]] section below.
 Use this SQL-statement.
 ```
 # packetq -s "select * from dns limit 3" packets.pcap 
+```
 
 Or to check which name is queried the most.
 ```
-# packetq -s "select count(*) as count_dns from dns" packets.pcap 
-[[ "count_dns" ],
-[122537]] 
+# packetq -s "select qname,count(*) as count from dns group by qname order by count desc limit 1 " packets.pcap
+[ 
+{ "table_name": "result",
+    "head": [
+      { "name": "qname","type": "text" },
+      { "name": "count","type": "int" }
+    ],
+    "data": [ ["se.",2747]  ]
+  }
+]
 ```
 
 And which server that makes the most queries.
 ```
-# packetq -s "select count(*) as count_dns from dns" packets.pcap 
-[[ "count_dns" ],
-[122537]] 
+# packetq -s "select src_addr,count(*) as count from dns group by src_addr order by count desc limit 1" packets.pcap 
+[
+  {
+    "table_name": "result",
+    "head": [
+      { "name": "src_addr","type": "text" },
+      { "name": "count","type": "int" }
+    ],
+    "data": [
+["::127.0.0.1",1849]
+    ]
+  }
+]
 ```
 
-Or a list of the most 
+If you have 9000000 packet and want a quick overview you can use sampling. This query only processes every 1000th packet.
+
 ```
-# packetq -s "select count(*) as count_dns from dns" packets.pcap 
-[[ "count_dns" ],
-[122537]] 
+# ./packetq -s "sample 1000; select count(*) from dns" ~/pcap/* 
+[  {
+    "table_name": "result",
+    "head": [ { "name": "count(1)","type": "int" }],
+    "data": [ [9000]] }]
 ```
 
