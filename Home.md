@@ -3,7 +3,7 @@ This is the official homepage for packetq, a simple tool to make SQL-queries aga
 # Basics
 Look how easy it's to count DNS-packets in a PCAP-file.
 ```
-# psql -s "select count(*) as count_dns from dns" packets.pcap 
+# packetq -s "select count(*) as count_dns from dns" packets.pcap 
 [[ "count_dns" ],
 [122537]] 
 ```
