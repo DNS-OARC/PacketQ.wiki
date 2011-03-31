@@ -27,28 +27,28 @@ Read more in our [[FAQ and Examples]] section below.
 ## How do I return full packetdata for the first 3 packets?
 Use this SQL-statement.
 ```
-# psql -s "select count(*) as count_dns from dns" packets.pcap 
+# packetq -s "select count(*) as count_dns from dns" packets.pcap 
 [[ "count_dns" ],
 [122537]] 
 ```
 
 Or to check which name is queried the most.
 ```
-# psql -s "select count(*) as count_dns from dns" packets.pcap 
+# packetq -s "select count(*) as count_dns from dns" packets.pcap 
 [[ "count_dns" ],
 [122537]] 
 ```
 
 And which server that makes the most queries.
 ```
-# psql -s "select count(*) as count_dns from dns" packets.pcap 
+# packetq -s "select count(*) as count_dns from dns" packets.pcap 
 [[ "count_dns" ],
 [122537]] 
 ```
 
 Or a list of the most 
 ```
-# psql -s "select count(*) as count_dns from dns" packets.pcap 
+# packetq -s "select count(*) as count_dns from dns" packets.pcap 
 [[ "count_dns" ],
 [122537]] 
 ```
