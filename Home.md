@@ -4,9 +4,11 @@ This is the official homepage for packetq, a simple tool to make SQL-queries aga
 Look how easy it's to count DNS-packets in a PCAP-file.
 ```
 # packetq -s "select count(*) as count_dns from dns" packets.pcap 
-[[ "count_dns" ],
-[122537]] 
-```
+[{"table_name": "result",
+    "head": [ { "name": "count(1)","type": "int" } ],
+    "data": [ 
+[94761] 
+]}]
 
 Read more in our [[FAQ and Examples]] section below.
 
@@ -24,13 +26,10 @@ Read more in our [[FAQ and Examples]] section below.
 
 # FAQ and Examples
 
-## How do I return full packetdata for the first 3 packets?
+## How do I return full packetdata for the first 3 dns packets?
 Use this SQL-statement.
 ```
-# packetq -s "select count(*) as count_dns from dns" packets.pcap 
-[[ "count_dns" ],
-[122537]] 
-```
+# packetq -s "select * from dns limit 3" packets.pcap 
 
 Or to check which name is queried the most.
 ```
