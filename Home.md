@@ -64,7 +64,7 @@ And which server that makes the most queries.
 ]
 ```
 
-If you have 9000000 packet and want a quick overview you can use sampling. This query only processes every 1000th packet.
+If you have 9000000 packets and want a quick overview you can use sampling. This query only processes every 1000th packet.
 
 ```
 # ./packetq -s "sample 1000; select count(*) from dns" ~/pcap/* 
