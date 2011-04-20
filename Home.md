@@ -1,4 +1,4 @@
-This is the official homepage for packetq, a simple tool to make SQL-queries agains PCAP-files, making packet-analysis and building statistics simple and quick. Packetquery was previously know as DNS2db but was renamed in 2011 when it was rebuilt to handle other protocols than DNS. 
+This is the official homepage for PacketQ, a simple tool to make SQL-queries agains PCAP-files, making packet-analysis and building statistics simple and quick. PacketQ was previously know as DNS2db but was renamed in 2011 when it was rebuilt and could handle other protocols than DNS among other things.
 
 # Basics
 Look how easy it's to count DNS-packets in a PCAP-file.
@@ -11,7 +11,7 @@ Look how easy it's to count DNS-packets in a PCAP-file.
 ]}]
 ```
 
-Read more in our [[FAQ and Examples]] section below.
+Read more in our FAQ and Examples section below.
 
 # Features
 * Super-fast native decoding of PCAP-files (even gzipped) and dirt-quick in-memory sorting algorithms. 
