@@ -64,7 +64,7 @@ Use this SQL-statement.
 ]
 ```
 
-## If you have 9000000 packets, how can I processes every 1000th packet?
+## I have 9000000 packets, how can I processes every 1000th packet?
 By using the sample-keyword before the actual query, it selects only every Xth packet.
 ```
 # ./packetq -s "sample 1000; select count(*) from dns" ~/pcap/* 
