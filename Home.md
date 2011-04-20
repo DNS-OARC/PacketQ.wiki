@@ -33,7 +33,7 @@ Use this SQL-statement.
 # packetq -s "select * from dns limit 3" packets.pcap 
 ```
 
-Or to check which name is queried the most.
+## How do I check which domain-name (qname) is queried the most?
 ```
 # packetq -s "select qname,count(*) as count from dns group by qname order by count desc limit 1 " packets.pcap
 [ 
@@ -47,7 +47,7 @@ Or to check which name is queried the most.
 ]
 ```
 
-And which server that makes the most queries.
+## How do I check which server that makes the most queries?
 ```
 # packetq -s "select src_addr,count(*) as count from dns group by src_addr order by count desc limit 1" packets.pcap 
 [
@@ -64,8 +64,8 @@ And which server that makes the most queries.
 ]
 ```
 
-If you have 9000000 packets and want a quick overview you can use sampling. This query only processes every 1000th packet.
-
+## If you have 9000000 packets, how can I processes every 1000th packet?
+By using the sample-keyword before the actual query, it selects only every Xth packet.
 ```
 # ./packetq -s "sample 1000; select count(*) from dns" ~/pcap/* 
 [  {
