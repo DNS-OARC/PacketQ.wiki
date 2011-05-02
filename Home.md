@@ -44,7 +44,7 @@ Packet implements an SQL like select function with some notable omissions like:
 * No support for the distinct keyword
 * No support for like in where statements
 
-Refer to the file grammar for supported statements.
+Refer to the file [[grammar|https://github.com/dotse/PacketQ/blob/master/src/grammar]] for supported statements.
 
 ## How do I return full packetdata for the first 3 dns packets?
 Use this SQL-statement.
