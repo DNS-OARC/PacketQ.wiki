@@ -28,7 +28,7 @@ Evaluates 'condition' and executes 'false_op' if the result is 0 (false) otherwi
 Splits a string on character 'char' (default '.') and selects the n'th split from the right.
 i.e.
 
-RSPLIT(192.168.0.1,2) returns 168
+RSPLIT('192.168.0.1',2) returns 168
 ### NAME(table,num)
 Translate numbers into names table can be 'rcode' or 'qtype'.
 i.e.
