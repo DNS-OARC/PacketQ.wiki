@@ -31,6 +31,8 @@ Read more in our FAQ and Examples section below.
 * Can convert flags in packet-headers to text on the fly.
 * Can make multiple queries towards the same data in memory.
 
+See [[Functions]]
+
 # FAQ and Examples
 
 ## Does PacketQ conform to the SQL standard ?
