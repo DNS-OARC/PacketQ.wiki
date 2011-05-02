@@ -33,6 +33,17 @@ Read more in our FAQ and Examples section below.
 
 # FAQ and Examples
 
+## Does PacketQ conform to the SQL standard ?
+The short answer is no.
+Packet implements an SQL like select function with some notable omissions like:
+###
+* No 3 value logic i.e. theres no special NULL value
+* No supports for joins or subqueries
+* No support for the distinct keyword
+* No support for like in where statements
+
+Refer to the file grammar for supported statements.
+
 ## How do I return full packetdata for the first 3 dns packets?
 Use this SQL-statement.
 ```
