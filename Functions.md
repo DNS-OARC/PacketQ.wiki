@@ -1,6 +1,6 @@
 PacketQ function reference:
 
-# Grouping functions
+## Grouping functions
 Grouping function either groups the whole result or the result specified by "group by".
 ### COUNT(*)
 Counts occurrences within a group 
@@ -15,15 +15,15 @@ Calculates the maximum of all 'num' within a group
 ### STDEV(num)
 Calculates the standard deviation of all 'num' within a group
 
-# Integer functions
+## Integer functions
 ### TRUNCATE(num)
 Converts double precision number to integer.
 
-# Logical functions
+## Logical functions
 ### IF(condition,true_op,false_op)
 Evaluates 'condition' and executes 'false_op' if the result is 0 (false) otherwise 'true_op' is executed
 
-# String operations
+## String operations
 ### RSPLIT(string,n[,char])
 Splits a string on character 'char' (default '.') and selects the n'th split from the right.
 i.e.
