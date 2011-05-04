@@ -83,13 +83,13 @@ Use this SQL-statement.
 ]
 ```
 
-## I have 9000000 packets, how can I processes every 1000th packet?
-By using the sample-keyword before the actual query, it selects only every Xth packet.
+## I have 90000000 packets, how can I processes every 1000th packet?
+By using the sample-keyword before the actual query, it selects only every Xth packet. The amount of time saved by this command will be different on different systems, at some point the time it takes to read the file from disk will be longer than the time spent on processing. In other words, the full file will have to be read from disk regardless. This command also saved RAM.
 ```
 # ./packetq -s "sample 1000; select count(*) from dns" ~/pcap/* 
 [  {
     "table_name": "result",
     "head": [ { "name": "count(1)","type": "int" }],
-    "data": [ [9000]] }]
+    "data": [ [90000]] }]
 ```
 
