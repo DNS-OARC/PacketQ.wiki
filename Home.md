@@ -35,6 +35,9 @@ See [[Functions]]
 
 # FAQ and Examples
 
+## What output-options are there?
+You can get XML, CSV, JSON or TABLE-outputs
+
 ## Does PacketQ conform to the SQL standard ?
 The short answer is no.
 Packet implements an SQL like select function with some notable omissions like:
@@ -52,7 +55,7 @@ Use this SQL-statement.
 # packetq -s "select * from dns limit 3" packets.pcap 
 ```
 
-## How do I check which domain-name (qname) is queried the most?
+## How do I check which qname is queried the most?
 ```
 # packetq -s "select qname,count(*) as count from dns group by qname order by count desc limit 1 " packets.pcap
 [ 
@@ -83,8 +86,8 @@ Use this SQL-statement.
 ]
 ```
 
-## I have 90000000 packets in a file, how can I processes every 1000th packet?
-By using the sample-keyword before the actual query, it selects only every Xth packet. The amount of time saved by this command will be different on different systems, at some point the time it takes to read the file from disk will be longer than the time spent on processing. In other words, the full file will have to be read from disk regardless. This command also saved RAM.
+## I have 90000000 packets in a file, how can I speed up the query?
+By using the sample-keyword before the actual query, it selects only every Xth packet and speeds up the query substantially. The amount of time saved by this command will be different on different systems, at some point the time it takes to read the file from disk will be longer than the time spent on processing. In other words, the full file will have to be read from disk regardless. This command also saved RAM.
 ```
 # ./packetq -s "sample 1000; select count(*) from dns" ~/pcap/* 
 [  {
@@ -119,3 +122,68 @@ Using the rsplit-function you can split values based on chars (like the dot). Th
   }
 ]
 ```
+
+## How do I make a top-list of client-IPs?
+PacketQ supports looking at packets to and from the nameserver/resolver. But since the client-IP changes from src_addr to dst_addr if the packet is an reply, we have to use the if-function to extract the client-IP.
+```
+# packetq -s "select count(*) as Count, if(qr=1,dst_addr,src_addr) as Source from dns group by source order by count desc limit 15" peak/07/G.ns.se-20110408-070000-em0.gz
+[
+  {
+    "table_name": "result",
+    "head": [
+      { "name": "Count","type": "int" },
+      { "name": "Source","type": "text" }
+    ],
+    "data": [
+[1021,"202.67.195.41"],
+[929,"91.191.143.34"],
+[638,"195.84.206.2"],
+[582,"202.101.173.146"],
+[490,"2a02:aa0:0:10:214:4fff:fef2:61a0"],
+[438,"80.251.201.177"],
+[436,"192.89.123.231"],
+[426,"81.228.8.143"],
+[409,"81.228.8.69"],
+[402,"65.54.237.136"],
+[368,"81.228.8.144"],
+[352,"213.50.29.170"],
+[342,"217.28.204.2"],
+[318,"2001:6f0:0:1::2:3"],
+[297,"81.228.9.132"]
+    ]
+  }
+]
+```
+
+## Does PacketQ support IPv6?
+Yes, it does. See the above result.
+
+## Can I make a query that lists all resolvers that are broken?
+If by broken you mean resolvers that are repeating the same query over and over again, then yes.
+```
+# "select count(*) as Count,qname,if(qr=1,dst_addr,src_addr) as Source,qtype from dns group by qname,source,qtype order by count desc limit 10" peak/07/G.ns.se-20110408-070000-em0.gz
+[
+  {
+    "table_name": "result",
+    "head": [
+      { "name": "Count","type": "int" },
+      { "name": "qname","type": "text" },
+      { "name": "Source","type": "text" },
+      { "name": "qtype","type": "int" }
+    ],
+    "data": [
+[607,"se.","195.84.206.2",48],
+[375,"ns.digidns.se.","202.67.195.41",1],
+[330,"sas.sas.se.","202.67.195.41",1],
+[316,"NS.DIGIDNS.SE.","202.67.195.41",1],
+[147,"se.","62.80.200.144",48],
+[42,"se.","94.232.104.58",48],
+[40,"_ldap._tcp.pdc._msdcs.telemgmt.se.","213.115.146.180",33],
+[40,"se.","83.12.96.122",48],
+[34,"www.membran.se.","217.73.15.38",1],
+[28,"fc.edu.upplandsvasby.se.","193.12.6.247",1]
+    ]
+  }
+]
+```
+
