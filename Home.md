@@ -93,3 +93,29 @@ By using the sample-keyword before the actual query, it selects only every Xth p
     "data": [ [90000]] }]
 ```
 
+## How do I extract parts of the qname and group using this, like the domain-name?
+Using the rsplit-function you can split values based on chars (like the dot). This query extract the two lowest levels (the domain for the .se-zone) and makes a top-10 list. 
+```
+# packetq -s "select count(*) as Count, lower(rsplit(qname,2)||'.'||rsplit(qname,1)) as Domain from dns group by domain order by count desc limit 10" peak/07/G.ns.se-20110408-074500-em0.gz
+[
+  {
+    "table_name": "result",
+    "head": [
+      { "name": "Count","type": "int" },
+      { "name": "Domain","type": "text" }
+    ],
+    "data": [
+[5130,"pp.se"],
+[1686,"netnod.se"],
+[1448,".se"],
+[1318,"domainnetwork.se"],
+[936,"ballou.se"],
+[867,"loopia.se"],
+[784,"ns.se"],
+[736,"sonera.se"],
+[694,"digidns.se"],
+[639,"prq.se"]
+    ]
+  }
+]
+```
