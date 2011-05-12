@@ -1,5 +1,7 @@
 This is the official homepage for PacketQ, a simple tool to make SQL-queries agains PCAP-files, making packet-analysis and building statistics simple and quick. PacketQ was previously know as DNS2db but was renamed in 2011 when it was rebuilt and could handle other protocols than DNS among other things.
 
+If you have any questions please post them on our mailing-list http://lists.iis.se/mailman/listinfo/packetq
+
 # Basics
 Look how easy it's to count DNS-packets in a PCAP-file.
 ```
@@ -36,7 +38,7 @@ See [[Functions]]
 # FAQ and Examples
 
 ## What output-options are there?
-You can get XML, CSV, JSON or TABLE-outputs
+You can get XML, CSV, JSON or TABLE (CSV with spaces).
 
 ## Does PacketQ conform to the SQL standard ?
 The short answer is no.
@@ -161,7 +163,7 @@ Yes, it does. See the above result.
 ## Can I make a query that lists all resolvers that are broken?
 If by broken you mean resolvers that are repeating the same query over and over again, then yes.
 ```
-# "select count(*) as Count,qname,if(qr=1,dst_addr,src_addr) as Source,qtype from dns group by qname,source,qtype order by count desc limit 10" peak/07/G.ns.se-20110408-070000-em0.gz
+# packetq -s "select count(*) as Count,qname,if(qr=1,dst_addr,src_addr) as Source,qtype from dns group by qname,source,qtype order by count desc limit 10" peak/07/G.ns.se-20110408-070000-em0.gz
 [
   {
     "table_name": "result",
@@ -187,3 +189,73 @@ If by broken you mean resolvers that are repeating the same query over and over 
 ]
 ```
 
+## Can I get a list of what qtypes are used the most?
+Yes, and PacketQ can even translate the headers into text for you by using the NAME-function.
+```
+# packetq -s "SELECT NAME( 'qtype' , qtype ) AS qt, COUNT(*) AS antal FROM dns GROUP BY qtype ORDER BY Antal DESC" peak/07/G.ns.se-20110408-070000-em0.gz
+[
+  {
+    "table_name": "result",
+    "head": [
+      { "name": "qt","type": "text" },
+      { "name": "antal","type": "int" }
+    ],
+    "data": [
+["A",59908],
+["AAAA",13076],
+["MX",10527],
+["DS",7545],
+["NS",1666],
+["DNSKEY",1077],
+["TXT",969],
+["A6",563],
+["*",556],
+["SRV",197],
+["SPF",145],
+["SOA",126],
+["PTR",60],
+["CNAME",47],
+["NAPTR",3]
+    ]
+  }
+]
+```
+
+## OK, give me a more advanced query to chew on?
+Absolutely! This query uses the TRUNCATE-keyword to split the stats into different timeperiods. In this case 10-second periods. This is great for line-graphs that you can make using Excel or similar tools.
+We then get the stats by using conditions like ((rcode=0) and (an_count=0)) to identify packets that resulted in referrals and (rcode=3) to see which packets got an nxdomain back and so on. By using the SUM-function they are all counted and since we want q/sec as our output, divided by 10.
+Try to import the result below into Excel!
+```
+# packetq --table -s "select s as timestamp, count(*)/10 as total, sum((rcode=0) and (an_count=0))/10 as referral, sum(rcode=3)/10 as nxdomain, sum((rcode=0) and (an_count>0))/10 as success, sum(rd)/10 as recursion, sum(ether_type=34525)/10 as IPV6, sum(protocol=6)/10 as TCP from dns group by truncate(s/10) " peak/07/G.ns.se-20110408-071000-em0.gz 
+"timestamp","total"    ,"referral","nxdomain" ,"success","recursion","IPV6"   ,"TCP"
+1302246609 ,822.500000 ,304.300000,515.500000 ,2.000000 ,527.000000 ,15.300000,0.000000
+1302246619 ,1135.900000,330.800000,797.800000 ,6.000000 ,817.200000 ,16.700000,0.000000
+1302246629 ,1475.200000,317.800000,1152.100000,4.400000 ,1170.000000,17.900000,0.000000
+1302246639 ,1774.700000,344.900000,1424.800000,3.800000 ,1461.400000,14.200000,0.000000
+1302246649 ,2014.400000,350.600000,1658.500000,4.400000 ,1712.400000,15.900000,0.000000
+1302246659 ,2136.400000,346.700000,1786.200000,2.500000 ,1834.900000,15.400000,0.000000
+1302246669 ,2212.100000,336.000000,1872.000000,3.000000 ,1918.300000,16.100000,0.100000
+1302246679 ,2292.400000,336.700000,1952.600000,2.100000 ,1999.700000,16.400000,0.000000
+1302246689 ,2337.000000,324.200000,2004.600000,6.800000 ,2052.600000,13.800000,0.000000
+1302246699 ,2410.800000,315.900000,2084.700000,9.100000 ,2121.700000,12.300000,0.000000
+1302246709 ,2437.500000,311.900000,2113.000000,12.000000,2151.300000,14.200000,0.000000
+1302246719 ,2488.100000,302.800000,2178.500000,5.700000 ,2214.800000,13.800000,0.000000
+1302246729 ,2496.000000,327.400000,2163.600000,3.800000 ,2202.500000,15.000000,0.000000
+1302246739 ,2546.700000,333.300000,2200.200000,11.600000,2234.900000,16.700000,0.000000
+1302246749 ,2473.300000,314.100000,2150.400000,7.900000 ,2180.800000,15.600000,0.000000
+1302246759 ,2476.200000,313.400000,2146.800000,14.500000,2175.300000,12.000000,0.000000
+1302246769 ,2472.000000,324.900000,2133.200000,12.800000,2159.400000,14.300000,0.000000
+1302246779 ,2464.800000,337.600000,2120.400000,5.700000 ,2156.700000,14.600000,0.000000
+1302246789 ,2443.900000,332.400000,2107.800000,2.900000 ,2141.500000,14.400000,0.000000
+1302246799 ,2447.600000,323.600000,2119.800000,2.800000 ,2161.900000,14.900000,0.000000
+1302246809 ,2477.900000,324.000000,2150.700000,1.700000 ,2184.200000,15.100000,0.000000
+1302246819 ,2440.200000,321.900000,2114.100000,3.100000 ,2148.000000,14.900000,0.100000
+1302246829 ,2478.000000,312.600000,2162.400000,2.400000 ,2199.500000,15.000000,0.000000
+1302246839 ,2537.300000,319.100000,2214.600000,2.300000 ,2260.300000,16.300000,0.000000
+1302246849 ,2654.500000,304.200000,2348.100000,1.300000 ,2382.500000,15.600000,0.000000
+1302246859 ,2669.800000,318.600000,2347.800000,2.900000 ,2381.800000,15.700000,0.000000
+1302246869 ,2707.600000,328.200000,2375.800000,2.800000 ,2414.900000,15.100000,0.000000
+1302246879 ,2792.700000,309.300000,2480.500000,1.800000 ,2501.300000,16.700000,0.000000
+1302246889 ,2841.300000,299.700000,2532.700000,7.800000 ,2559.400000,16.300000,0.000000
+1302246899 ,2857.900000,312.800000,2531.700000,12.500000,2564.400000,16.400000,0.000000
+```
