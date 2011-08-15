@@ -1,5 +1,6 @@
 This is the official homepage for PacketQ, a simple tool to make SQL-queries agains PCAP-files, making packet-analysis and building statistics simple and quick. PacketQ was previously know as DNS2db but was renamed in 2011 when it was rebuilt and could handle other protocols than DNS among other things.
 
+A short demo-video of PacketQs capabilities is available on http://www.youtube.com/watch?v=70wJmWZE9tY
 If you have any questions please post them on our mailing-list http://lists.iis.se/mailman/listinfo/packetq
 
 # Basics
