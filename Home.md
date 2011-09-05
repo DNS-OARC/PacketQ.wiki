@@ -5,7 +5,7 @@ If you have any questions please post them on our mailing-list http://lists.iis.
 
 # Basics
 Look how easy it's to count DNS-packets in a PCAP-file.
-```
+```json
 # packetq -s "select count(*) as count_dns from dns" packets.pcap 
 [
   {
