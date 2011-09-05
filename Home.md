@@ -5,7 +5,8 @@ If you have any questions please post them on our mailing-list http://lists.iis.
 
 # Basics
 Look how easy it's to count DNS-packets in a PCAP-file.
-```json
+
+```
 # packetq -s "select count(*) as count_dns from dns" packets.pcap 
 [
   {
@@ -54,11 +55,13 @@ Refer to the file [[grammar|https://github.com/dotse/PacketQ/blob/master/src/gra
 
 ## How do I return full packetdata for the first 3 dns packets?
 Use this SQL-statement.
+
 ```
 # packetq -s "select * from dns limit 3" packets.pcap 
 ```
 
 ## How do I check which qname is queried the most?
+
 ```
 # packetq -s "select qname,count(*) as count from dns group by qname order by count desc limit 1 " packets.pcap
 [ 
@@ -73,6 +76,7 @@ Use this SQL-statement.
 ```
 
 ## How do I check which server that makes the most queries?
+
 ```
 # packetq -s "select src_addr,count(*) as count from dns group by src_addr order by count desc limit 1" packets.pcap 
 [
@@ -91,6 +95,7 @@ Use this SQL-statement.
 
 ## I have 90000000 packets in a file, how can I speed up the query?
 By using the sample-keyword before the actual query, it selects only every Xth packet and speeds up the query substantially. The amount of time saved by this command will be different on different systems, at some point the time it takes to read the file from disk will be longer than the time spent on processing. In other words, the full file will have to be read from disk regardless. This command also saved RAM.
+
 ```
 # ./packetq -s "sample 1000; select count(*) from dns" ~/pcap/* 
 [  {
@@ -101,6 +106,7 @@ By using the sample-keyword before the actual query, it selects only every Xth p
 
 ## How do I extract parts of the qname and group using this, like the domain-name?
 Using the rsplit-function you can split values based on chars (like the dot). This query extract the two lowest levels (the domain for the .se-zone) and makes a top-10 list. 
+
 ```
 # packetq -s "select count(*) as Count, lower(rsplit(qname,2)||'.'||rsplit(qname,1)) as Domain from dns group by domain order by count desc limit 10" peak/07/G.ns.se-20110408-074500-em0.gz
 [
@@ -128,6 +134,7 @@ Using the rsplit-function you can split values based on chars (like the dot). Th
 
 ## How do I make a top-list of client-IPs?
 PacketQ supports looking at packets to and from the nameserver/resolver. But since the client-IP changes from src_addr to dst_addr if the packet is an reply, we have to use the if-function to extract the client-IP.
+
 ```
 # packetq -s "select count(*) as Count, if(qr=1,dst_addr,src_addr) as Source from dns group by source order by count desc limit 15" peak/07/G.ns.se-20110408-070000-em0.gz
 [
@@ -163,6 +170,7 @@ Yes, it does. See the above result.
 
 ## Can I make a query that lists all resolvers that are broken?
 If by broken you mean resolvers that are repeating the same query over and over again, then yes.
+
 ```
 # packetq -s "select count(*) as Count,qname,if(qr=1,dst_addr,src_addr) as Source,qtype from dns group by qname,source,qtype order by count desc limit 10" peak/07/G.ns.se-20110408-070000-em0.gz
 [
@@ -192,6 +200,7 @@ If by broken you mean resolvers that are repeating the same query over and over 
 
 ## Can I get a list of what qtypes are used the most?
 Yes, and PacketQ can even translate the headers into text for you by using the NAME-function.
+
 ```
 # packetq -s "SELECT NAME( 'qtype' , qtype ) AS qt, COUNT(*) AS antal FROM dns GROUP BY qtype ORDER BY Antal DESC" peak/07/G.ns.se-20110408-070000-em0.gz
 [
@@ -226,6 +235,7 @@ Yes, and PacketQ can even translate the headers into text for you by using the N
 Absolutely! This query uses the TRUNCATE-keyword to split the stats into different timeperiods. In this case 10-second periods. This is great for line-graphs that you can make using Excel or similar tools.
 We then get the stats by using conditions like ((rcode=0) and (an_count=0)) to identify packets that resulted in referrals and (rcode=3) to see which packets got an nxdomain back and so on. By using the SUM-function they are all counted and since we want q/sec as our output, divided by 10.
 Try to import the result below into Excel!
+
 ```
 # packetq --table -s "select s as timestamp, count(*)/10 as total, sum((rcode=0) and (an_count=0))/10 as referral, sum(rcode=3)/10 as nxdomain, sum((rcode=0) and (an_count>0))/10 as success, sum(rd)/10 as recursion, sum(ether_type=34525)/10 as IPV6, sum(protocol=6)/10 as TCP from dns group by truncate(s/10) " peak/07/G.ns.se-20110408-071000-em0.gz 
 "timestamp","total","referral","nxdomain","success","recursion","IPV6","TCP"
